@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=cb7cf2ea1beb50c3e5fc84ff9d64c553f2b865d2238f41566e5b4e88a192b46c -->
+<!-- phil-dev source-sha256=c30a31a46b4fbb5833abfa4395c7a3b43f13dbe3a44f8dcaa33acabbe28ffc3b -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,20 @@
 Tous les changements notables de `phil/coupons-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/notifications-bundle` 0.8, la version mineure qui sort avec lui, et
+  aucune plus ancienne.
+- Les dépendances de développement acceptent `phil/commerce-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Sécurité
+
+- Refuse `phil/notifications-bundle` avant la 0.8.0-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.1.0-alpha - 2026-12-18
 
@@ -72,4 +86,3 @@ Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://k
 - Refuse `symfony/routing` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand l'application
   l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
   plus acceptées. Les avis corrigés : `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621`.
-
