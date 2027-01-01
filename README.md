@@ -43,7 +43,7 @@ codes. With `phil/commerce-bundle`, each order paid issues a code for the same c
 | The import of codes from CSV, `phil:coupons:import` | Implemented, tested and fuzzed |
 | Codes sent to a list through `phil/notifications-bundle`, `phil:coupons:send` | Implemented and tested |
 | The link that keeps a code in the session, the next-order coupon, issued and sent at each `OrderPurchased` of `phil/commerce-bundle` | Implemented and tested |
-| The offers, codes and uses in Doctrine DBAL (four tables, added to the ORM's schema) or in memory | Implemented and tested |
+| The offers, codes and uses in Doctrine DBAL (five tables, added to the ORM's schema) or in memory | Implemented and tested |
 | An administration page | Not written |
 
 ## Documentation
@@ -87,8 +87,8 @@ $coupons->redeem('members-2026', $orderNumber, $purchase);
 PHP 8.5 or later with mbstring, Symfony 8.2.2 or later with Doctrine DBAL 4, a PSR-20 clock service (FrameworkBundle
 registers one with `symfony/clock`) and `phil/money`.
 
-The bundle also requires `phil/ddd-bundle` 0.5, the shared vocabulary of the bundles with a Domain layer, which brings
-`phil/ddd`.
+The bundle also requires `phil/ddd-bundle` 0.5, 0.6 or 0.7, the shared vocabulary of the bundles with a Domain layer,
+which brings `phil/ddd`.
 
 ## Contributing
 

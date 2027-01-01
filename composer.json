@@ -25,7 +25,7 @@
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
         "phil/ddd": "^0.1@dev",
-        "phil/ddd-bundle": "^0.5@dev || ^0.6@dev",
+        "phil/ddd-bundle": "^0.5@dev || ^0.6@dev || ^0.7@dev",
         "phil/money": "^0.2@dev",
         "psr/clock": "^1.0",
         "symfony/config": "^8.2",
@@ -36,8 +36,8 @@
     },
     "require-dev": {
         "doctrine/doctrine-bundle": "^3.4",
-        "phil/commerce-bundle": "^0.8@dev",
-        "phil/notifications-bundle": "^0.9@dev",
+        "phil/commerce-bundle": "^0.8@dev || ^0.9@dev",
+        "phil/notifications-bundle": "^0.9@dev || ^0.10@dev",
         "phpunit/phpunit": "^13.4",
         "psr/log": "^3.0",
         "symfony/browser-kit": "^8.2.2",
@@ -72,7 +72,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }

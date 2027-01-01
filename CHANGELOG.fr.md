@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=2d8215015fe5262feceb904e1bc1f184ad817b1d2a354558d670ded1c89e69be -->
+<!-- phil-dev source-sha256=e0e4132644581b929514ae200a24aa8828bb81cfadac43faa9fd566ff709acdc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,30 @@
 Tous les changements notables de `phil/coupons-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2027-01-01
+
+**À la mise à jour** : exécutez la migration qu'écrit le prochain `doctrine:migrations:diff`, qui crée
+`phil_coupons_deliveries`. Une campagne commencée avant la mise à jour, envoyée de nouveau, envoie chacun de ses codes
+une fois de plus. Voir [Les tables](doc/fr/installation.md#les-tables).
+
+### Ajouté
+
+- L'envoi d'un code est gardé à part de son tirage, dans `CouponDeliveries`. Une campagne envoyée de nouveau n'envoie que
+  les codes qui ne l'ont pas encore été, et le coupon de la prochaine commande ne part qu'une fois, même quand son
+  événement est annoncé de nouveau.
+- `phil:coupons:send --resend`, et `resend: true` à `Distributions::distribute()`, envoient de nouveau les codes déjà
+  envoyés.
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
+- Les dépendances de développement acceptent `phil/commerce-bundle` 0.9, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.8.
+- Les dépendances de développement acceptent `phil/notifications-bundle` 0.10, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.9.
+- **Rupture** : `Distributions` prend un `CouponDeliveries` en dernier argument, et `distribute()` ne renvoie que les
+  coupons envoyés par cet appel.
 
 ## 0.1.2-alpha - 2026-12-29
 
